@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<script src="_auth.js"></script>
+<title>Study Focus — Statistics</title>
+<link rel="stylesheet" href="_base.css"/>
+<style>
+.stat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:32px;}
+.scard{background:rgba(255,255,255,.65);border:1.5px solid rgba(99,102,241,.12);border-radius:22px;padding:22px 18px;text-align:center;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 2px 12px rgba(99,102,241,.07);position:relative;overflow:hidden;}
+.scard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--scol,linear-gradient(90deg,var(--indigo),var(--violet)));border-radius:0 0 22px 22px;transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.scard:hover{transform:translateY(-7px) scale(1.03);box-shadow:0 16px 36px rgba(99,102,241,.18);}
+.scard:hover::after{transform:scaleX(1);}
+.scard-val{font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900;color:var(--indigo);margin-bottom:4px;}
+.scard-lbl{font-size:.75rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.scard-icon{font-size:1.8rem;margin-bottom:8px;}
+
+/* Chart */
+.chart-wrap{background:rgba(255,255,255,.55);border:1.5px solid rgba(99,102,241,.12);border-radius:22px;padding:24px;margin-bottom:24px;}
+.chart-title{font-family:'Orbitron',sans-serif;font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:20px;letter-spacing:.5px;}
+.bar-chart{display:flex;align-items:flex-end;gap:10px;height:160px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;}
+.bar-fill{width:100%;border-radius:8px 8px 0 0;min-height:4px;
+  background:linear-gradient(180deg,var(--indigo),var(--violet));
+  transition:height .8s cubic-bezier(.22,1,.36,1);
+  position:relative;cursor:pointer;
+  box-shadow:0 -4px 12px rgba(99,102,241,.25);}
+.bar-fill:hover{filter:brightness(1.15);transform:scaleX(1.08);}
+.bar-lbl{font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;}
+.bar-val{font-size:.7rem;font-weight:800;color:var(--indigo);font-family:'Orbitron',sans-serif;}
+.bar-tooltip{position:absolute;top:-36px;left:50%;transform:translateX(-50%);
+  background:rgba(30,26,75,.9);color:#fff;padding:4px 10px;border-radius:8px;font-size:.7rem;font-weight:700;
+  white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;}
+.bar-fill:hover .bar-tooltip{opacity:1;}
+
+/* Heatmap */
+.heat-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.heat-cell{aspect-ratio:1;border-radius:5px;background:rgba(99,102,241,.07);cursor:default;transition:transform .2s;}
+.heat-cell:hover{transform:scale(1.3);}
+.heat-cell.l1{background:rgba(99,102,241,.2);}
+.heat-cell.l2{background:rgba(99,102,241,.4);}
+.heat-cell.l3{background:rgba(99,102,241,.65);}
+.heat-cell.l4{background:rgba(99,102,241,.9);}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(99,102,241,.2),transparent);margin:24px 0;}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur-ring"></div>
+<div class="toast" id="toast"></div>
+<div class="bg"><div class="bg-mesh"></div><div class="bg-grid"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div id="sparks"></div></div>
+<nav>
+  <a class="logo" href="dashboard.html">
+    <svg class="logo-svg" width="40" height="40" viewBox="0 0 120 120" fill="none">
+      <path d="M60 8 A52 52 0 1 1 59.9 8" stroke="#1e3a5f" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="290 40" stroke-dashoffset="-5"/>
+      <path d="M18 78 Q38 55 60 60 L60 95 Q38 90 18 78Z" fill="#1e3a5f"/>
+      <path d="M102 78 Q82 55 60 60 L60 95 Q82 90 102 78Z" fill="#3ab54a"/>
+      <circle cx="60" cy="50" r="7" fill="#1e3a5f"/><circle cx="60" cy="50" r="13" stroke="#2b7abf" stroke-width="2.5" fill="none"/>
+      <line x1="60" y1="33" x2="60" y2="38" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="60" y1="62" x2="60" y2="67" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="43" y1="50" x2="48" y2="50" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="72" y1="50" x2="77" y2="50" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div class="logo-text"><span class="logo-study">STUDY</span><span class="logo-focus"> FOCUS</span></div>
+  </a>
+  <a class="nav-back" href="dashboard.html">← Dashboard</a>
+</nav>
+
+<div class="page-card">
+  <div class="sec-title">📊 <span class="title-text">Statistics</span></div>
+  <div class="sec-sub">Your progress at a glance</div>
+
+  <div class="stat-cards" id="statCards"></div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">📈 XP Gained — Last 7 Days</div>
+    <div class="bar-chart" id="barChart"></div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">🔥 Activity Heatmap — Last 28 Days</div>
+    <div class="heat-grid" id="heatGrid"></div>
+  </div>
+
+  <div class="divider"></div>
+  <button class="btn btn-danger" onclick="if(confirm('Reset all stats?')){localStorage.removeItem('sf_xp');localStorage.removeItem('sf_level');localStorage.removeItem('sf_streak');localStorage.removeItem('sf_last');location.reload();}">🗑 Reset All Stats</button>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+function loadStats(){
+  const xp=+(localStorage.sf_xp||0),level=+(localStorage.sf_level||1),streak=+(localStorage.sf_streak||0);
+  const goals=JSON.parse(localStorage.getItem('sf_goals')||'[]');
+  const done=goals.filter(g=>g.done).length;
+  const cards=[
+    {icon:'⚡',val:xp,  lbl:'Total XP',   col:'linear-gradient(90deg,#6366f1,#8b5cf6)'},
+    {icon:'⭐',val:level,lbl:'Current Level',col:'linear-gradient(90deg,#8b5cf6,#ec4899)'},
+    {icon:'🔥',val:streak,lbl:'Day Streak', col:'linear-gradient(90deg,#f59e0b,#ef4444)'},
+    {icon:'🎯',val:done,  lbl:'Goals Done',  col:'linear-gradient(90deg,#10b981,#3ab54a)'},
+  ];
+  document.getElementById('statCards').innerHTML=cards.map(c=>`
+    <div class="scard" style="--scol:${c.col}">
+      <div class="scard-icon">${c.icon}</div>
+      <div class="scard-val">${c.val}</div>
+      <div class="scard-lbl">${c.lbl}</div>
+    </div>`).join('');
+
+  // Bar chart — mock data + today
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const today=new Date().getDay();
+  const data=days.map((_,i)=>{
+    if(i===((today+6)%7))return xp; // today
+    return Math.floor(Math.random()*80)+10;
+  });
+  const max=Math.max(...data);
+  document.getElementById('barChart').innerHTML=data.map((v,i)=>`
+    <div class="bar-col">
+      <div class="bar-val">${v}</div>
+      <div class="bar-fill" style="height:${Math.max(v/max*100,5)}%">
+        <span class="bar-tooltip">${v} XP</span>
+      </div>
+      <div class="bar-lbl">${days[i]}</div>
+    </div>`).join('');
+
+  // Heatmap
+  const cells=Array.from({length:28},()=>Math.random()<.3?0:Math.floor(Math.random()*4)+1);
+  document.getElementById('heatGrid').innerHTML=cells.map(l=>`<div class="heat-cell ${l>0?'l'+l:''}" title="${l?l*25+' XP':'No activity'}"></div>`).join('');
+}
+loadStats();
+</script>
+</body></html>

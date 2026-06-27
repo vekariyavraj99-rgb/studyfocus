@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Study Focus — Privacy Policy</title>
+<link rel="stylesheet" href="_base.css"/>
+<style>
+.ph{text-align:center;padding:56px 20px 36px;}
+.ph h1{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;
+  background:linear-gradient(135deg,var(--navy),var(--indigo),var(--violet));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:fU .7s ease-out forwards;opacity:0;}
+.ph p{color:var(--muted);font-size:.88rem;font-weight:700;margin-top:8px;letter-spacing:2px;
+  animation:fU .7s .15s ease-out forwards;opacity:0;}
+.badge{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:99px;
+  background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);
+  font-size:.72rem;font-weight:800;color:var(--indigo);
+  animation:fU .7s .25s ease-out forwards;opacity:0;}
+@keyframes fU{0%{opacity:0;transform:translateY(18px);}100%{opacity:1;transform:translateY(0);}}
+
+.ps{background:rgba(255,255,255,.68);backdrop-filter:blur(18px);
+  border:1.5px solid rgba(255,255,255,.9);border-radius:22px;
+  padding:28px 32px;margin-bottom:18px;
+  box-shadow:0 4px 18px rgba(99,102,241,.07);
+  animation:fU .6s ease-out forwards;opacity:0;
+  position:relative;overflow:hidden;}
+.ps::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:3px;
+  background:linear-gradient(180deg,var(--indigo),var(--violet));border-radius:99px;}
+.ps h3{font-family:'Orbitron',sans-serif;font-size:.92rem;font-weight:700;
+  color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.ps p,.ps li{color:var(--muted);font-size:.88rem;font-weight:700;line-height:1.8;margin-bottom:6px;}
+.ps ul{padding-left:18px;margin-top:6px;}
+.ps:nth-child(1){animation-delay:.05s;}.ps:nth-child(2){animation-delay:.10s;}
+.ps:nth-child(3){animation-delay:.15s;}.ps:nth-child(4){animation-delay:.20s;}
+.ps:nth-child(5){animation-delay:.25s;}.ps:nth-child(6){animation-delay:.30s;}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur-ring"></div>
+<div class="bg"><div class="bg-mesh"></div><div class="bg-grid"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div id="sparks"></div></div>
+<nav>
+  <a class="logo" href="dashboard.html">
+    <svg class="logo-svg" width="40" height="40" viewBox="0 0 120 120" fill="none">
+      <path d="M60 8 A52 52 0 1 1 59.9 8" stroke="#1e3a5f" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="290 40" stroke-dashoffset="-5"/>
+      <path d="M18 78 Q38 55 60 60 L60 95 Q38 90 18 78Z" fill="#1e3a5f"/>
+      <path d="M102 78 Q82 55 60 60 L60 95 Q82 90 102 78Z" fill="#3ab54a"/>
+      <circle cx="60" cy="50" r="7" fill="#1e3a5f"/><circle cx="60" cy="50" r="13" stroke="#2b7abf" stroke-width="2.5" fill="none"/>
+      <line x1="60" y1="33" x2="60" y2="38" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="60" y1="62" x2="60" y2="67" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="43" y1="50" x2="48" y2="50" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="72" y1="50" x2="77" y2="50" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div class="logo-text"><span class="logo-study">STUDY</span><span class="logo-focus"> FOCUS</span></div>
+  </a>
+  <a class="nav-back" href="dashboard.html">← Back</a>
+</nav>
+
+<div class="ph">
+  <h1>🔒 Privacy Policy</h1>
+  <p>Simple & honest — no confusing legal language</p>
+  <span class="badge">Last Updated: June 2025</span>
+</div>
+
+<div class="page-card" style="max-width:820px;">
+
+  <div class="ps">
+    <h3>📦 What data does Study Focus store?</h3>
+    <p>Study Focus stores <strong>everything locally on your device</strong> using browser localStorage. This includes:</p>
+    <ul>
+      <li>Your name, email, and password (only on your device)</li>
+      <li>Study goals, XP, level, streak and session history</li>
+      <li>Your avatar selection and profile bio</li>
+      <li>Visitor count and your star rating</li>
+      <li>AI chat history (stays in your browser)</li>
+    </ul>
+    <p>We do <strong>not</strong> have a server. Your data never leaves your device unless you use Firebase login or the AI Assistant.</p>
+  </div>
+
+  <div class="ps">
+    <h3>🤖 AI Assistant & OpenAI</h3>
+    <p>When you use the AI Assistant, your messages are sent to <strong>OpenAI's API</strong> to generate responses. OpenAI processes these messages according to their own privacy policy. Do not share sensitive personal information in the AI chat.</p>
+  </div>
+
+  <div class="ps">
+    <h3>🔐 Firebase Login (Optional)</h3>
+    <p>If Firebase Authentication is enabled, your email and display name are stored securely on Google Firebase servers. This is only used to identify your login session — we do not access this data for any other purpose.</p>
+  </div>
+
+  <div class="ps">
+    <h3>🍪 Cookies & Local Storage</h3>
+    <p>Study Focus does <strong>not</strong> use tracking cookies. We only use browser localStorage and sessionStorage to save your study progress and settings. You can clear this anytime from your browser settings.</p>
+  </div>
+
+  <div class="ps">
+    <h3>🗑️ Deleting Your Data</h3>
+    <p>You can delete your account anytime from the <strong>Profile page</strong>. This removes your data from localStorage. To fully clear everything, clear your browser's site data for this website.</p>
+  </div>
+
+  <div class="ps">
+    <h3>📬 Contact</h3>
+    <p>Questions about privacy? Email us at <strong style="color:var(--indigo)">vekariyavraj100@gmail.com</strong></p>
+    <p>Developer: <strong>Vraj Vekariya</strong> | Support: 24/7</p>
+  </div>
+
+</div>
+<script src="_shared.js"></script>
+</body></html>

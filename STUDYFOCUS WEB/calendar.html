@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<script src="_auth.js"></script>
+<title>Study Focus — Calendar</title>
+<link rel="stylesheet" href="_base.css"/>
+<style>
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.cal-nav{display:flex;align-items:center;gap:14px;}
+.cal-nav button{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(99,102,241,.25);background:rgba(255,255,255,.6);cursor:pointer;font-size:1rem;transition:all .25s cubic-bezier(.34,1.56,.64,1);color:var(--indigo);}
+.cal-nav button:hover{background:rgba(99,102,241,.12);transform:scale(1.12);}
+.cal-month{font-family:'Orbitron',sans-serif;font-size:1.1rem;font-weight:700;color:var(--navy);min-width:180px;text-align:center;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.cal-head{text-align:center;font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;padding-bottom:8px;}
+.cal-cell{
+  aspect-ratio:1;border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1.5px solid transparent;background:rgba(255,255,255,.5);
+  cursor:pointer;font-weight:700;font-size:.9rem;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);position:relative;
+}
+.cal-cell:hover{background:rgba(99,102,241,.1);border-color:rgba(99,102,241,.3);transform:scale(1.08);}
+.cal-cell.other{opacity:.3;}
+.cal-cell.today{background:linear-gradient(135deg,rgba(99,102,241,.2),rgba(139,92,246,.2));border-color:var(--indigo);font-family:'Orbitron',sans-serif;box-shadow:0 4px 14px rgba(99,102,241,.25);}
+.cal-cell.has-event::after{content:'';position:absolute;bottom:4px;width:6px;height:6px;border-radius:50%;background:var(--indigo);}
+.cal-cell.selected{background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(99,102,241,.4);}
+.cal-cell.selected.has-event::after{background:#fff;}
+
+/* Event panel */
+.event-panel{background:rgba(255,255,255,.6);border:1.5px solid rgba(99,102,241,.15);border-radius:22px;padding:22px;margin-top:24px;}
+.event-panel h3{font-family:'Orbitron',sans-serif;font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:14px;}
+.event-add{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.event-add .inp{flex:1;min-width:160px;padding:11px 16px;}
+.event-add select.inp{flex:0 0 120px;}
+.event-list{display:flex;flex-direction:column;gap:8px;max-height:200px;overflow-y:auto;}
+.event-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.7);border:1.5px solid rgba(99,102,241,.1);animation:eIn .3s cubic-bezier(.22,1,.36,1);}
+@keyframes eIn{0%{opacity:0;transform:translateX(-16px);}100%{opacity:1;transform:translateX(0);}}
+.ev-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.ev-txt{flex:1;font-weight:700;font-size:.88rem;}
+.ev-del{background:none;border:none;cursor:pointer;opacity:.4;transition:opacity .2s;font-size:1rem;}
+.ev-del:hover{opacity:1;}
+.no-events{text-align:center;color:var(--muted);font-weight:700;padding:16px;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(99,102,241,.2),transparent);margin:20px 0;}
+.ev-colors={study:'#6366f1',exam:'#ef4444',break:'#10b981',other:'#f59e0b'};
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur-ring"></div>
+<div class="toast" id="toast"></div>
+<div class="bg"><div class="bg-mesh"></div><div class="bg-grid"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div id="sparks"></div></div>
+<nav>
+  <a class="logo" href="dashboard.html">
+    <svg class="logo-svg" width="40" height="40" viewBox="0 0 120 120" fill="none">
+      <path d="M60 8 A52 52 0 1 1 59.9 8" stroke="#1e3a5f" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="290 40" stroke-dashoffset="-5"/>
+      <path d="M18 78 Q38 55 60 60 L60 95 Q38 90 18 78Z" fill="#1e3a5f"/>
+      <path d="M102 78 Q82 55 60 60 L60 95 Q82 90 102 78Z" fill="#3ab54a"/>
+      <circle cx="60" cy="50" r="7" fill="#1e3a5f"/><circle cx="60" cy="50" r="13" stroke="#2b7abf" stroke-width="2.5" fill="none"/>
+      <line x1="60" y1="33" x2="60" y2="38" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="60" y1="62" x2="60" y2="67" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="43" y1="50" x2="48" y2="50" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="72" y1="50" x2="77" y2="50" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div class="logo-text"><span class="logo-study">STUDY</span><span class="logo-focus"> FOCUS</span></div>
+  </a>
+  <a class="nav-back" href="dashboard.html">← Dashboard</a>
+</nav>
+
+<div class="page-card">
+  <div class="sec-title">📅 <span class="title-text">Calendar</span></div>
+  <div class="sec-sub">Plan your study routine</div>
+
+  <div class="cal-header">
+    <div class="cal-nav">
+      <button onclick="changeMonth(-1)">‹</button>
+      <div class="cal-month" id="calMonth"></div>
+      <button onclick="changeMonth(1)">›</button>
+    </div>
+    <button class="btn btn-ghost" onclick="goToday()" style="padding:9px 20px;font-size:.75rem;">Today</button>
+  </div>
+
+  <div class="cal-grid" id="calGrid"></div>
+
+  <div class="event-panel">
+    <h3 id="evPanelTitle">📌 Events for <span id="selDateLbl">—</span></h3>
+    <div class="event-add">
+      <input class="inp" id="evInp" placeholder="Add event..." onkeydown="if(event.key==='Enter')addEvent()"/>
+      <select class="inp" id="evType">
+        <option value="study">📚 Study</option>
+        <option value="exam">📝 Exam</option>
+        <option value="break">☕ Break</option>
+        <option value="other">📌 Other</option>
+      </select>
+      <button class="btn btn-primary" onclick="addEvent()" style="padding:11px 20px;">+ Add</button>
+    </div>
+    <div class="event-list" id="evList"></div>
+  </div>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+const EV_COLORS={study:'#6366f1',exam:'#ef4444',break:'#10b981',other:'#f59e0b'};
+let cur=new Date(),selDate=null;
+let events=JSON.parse(localStorage.getItem('sf_events')||'{}');
+
+function saveEvents(){localStorage.setItem('sf_events',JSON.stringify(events));}
+function dateKey(d){return d.toISOString().slice(0,10);}
+
+function renderCal(){
+  const y=cur.getFullYear(),m=cur.getMonth();
+  document.getElementById('calMonth').textContent=cur.toLocaleDateString('en',{month:'long',year:'numeric'});
+  const first=new Date(y,m,1),startDay=first.getDay();
+  const days=new Date(y,m+1,0).getDate();
+  const today=new Date();
+  let html='';
+  ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d=>{html+=`<div class="cal-head">${d}</div>`;});
+  // prev month filler
+  const prevDays=new Date(y,m,0).getDate();
+  for(let i=startDay-1;i>=0;i--)html+=`<div class="cal-cell other">${prevDays-i}</div>`;
+  for(let d=1;d<=days;d++){
+    const dd=new Date(y,m,d);const key=dateKey(dd);
+    const isToday=d===today.getDate()&&m===today.getMonth()&&y===today.getFullYear();
+    const isSel=selDate&&dateKey(selDate)===key;
+    const hasEv=events[key]&&events[key].length>0;
+    html+=`<div class="cal-cell ${isToday?'today':''} ${isSel?'selected':''} ${hasEv?'has-event':''}" onclick="selectDate(${d})">${d}</div>`;
+  }
+  // next filler
+  const total=startDay+days;const rem=total%7?7-(total%7):0;
+  for(let d=1;d<=rem;d++)html+=`<div class="cal-cell other">${d}</div>`;
+  document.getElementById('calGrid').innerHTML=html;
+}
+
+function selectDate(d){
+  selDate=new Date(cur.getFullYear(),cur.getMonth(),d);
+  const key=dateKey(selDate);
+  document.getElementById('selDateLbl').textContent=selDate.toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'});
+  renderCal();renderEvents(key);
+}
+
+function renderEvents(key){
+  const el=document.getElementById('evList');
+  const evs=events[key]||[];
+  if(!evs.length){el.innerHTML='<p class="no-events">No events — add one above!</p>';return;}
+  el.innerHTML=evs.map((e,i)=>`
+    <div class="event-item">
+      <div class="ev-dot" style="background:${EV_COLORS[e.type]||'#6366f1'}"></div>
+      <span class="ev-txt">${e.text}</span>
+      <span style="font-size:.72rem;font-weight:800;color:${EV_COLORS[e.type]};padding:2px 8px;border-radius:99px;background:${EV_COLORS[e.type]}22">${e.type}</span>
+      <button class="ev-del" onclick="delEvent('${key}',${i})">✕</button>
+    </div>`).join('');
+}
+
+function addEvent(){
+  if(!selDate){showToast('📅 Please select a date first!');return;}
+  const txt=document.getElementById('evInp').value.trim();
+  if(!txt){showToast('⚠️ Enter event text');return;}
+  const key=dateKey(selDate);
+  if(!events[key])events[key]=[];
+  events[key].push({text:txt,type:document.getElementById('evType').value});
+  document.getElementById('evInp').value='';
+  saveEvents();renderCal();renderEvents(key);
+  showToast('📌 Event added!');burst(window.innerWidth/2,window.innerHeight/2,12);
+}
+
+function delEvent(key,i){
+  events[key].splice(i,1);
+  if(!events[key].length)delete events[key];
+  saveEvents();renderCal();renderEvents(key);
+}
+
+function changeMonth(dir){cur.setMonth(cur.getMonth()+dir);renderCal();}
+function goToday(){cur=new Date();selectDate(cur.getDate());}
+
+renderCal();
+// auto-select today
+goToday();
+</script>
+</body></html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Study Focus — Contact Us</title>
+<link rel="stylesheet" href="_base.css"/>
+<style>
+/* ── HERO ── */
+.ph{text-align:center;padding:56px 20px 40px;}
+.ph h1{font-family:'Orbitron',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;
+  background:linear-gradient(135deg,var(--navy),var(--indigo),var(--violet));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:fU .7s ease-out forwards;opacity:0;}
+.ph p{color:var(--muted);font-size:.92rem;font-weight:700;margin-top:10px;max-width:520px;
+  margin-left:auto;margin-right:auto;line-height:1.7;
+  animation:fU .7s .15s ease-out forwards;opacity:0;}
+@keyframes fU{0%{opacity:0;transform:translateY(18px);}100%{opacity:1;transform:translateY(0);}}
+
+/* ── TWO COLUMN LAYOUT ── */
+.contact-wrap{
+  display:grid;grid-template-columns:1fr 1.3fr;gap:40px;
+  align-items:start;
+  animation:fU .8s .2s ease-out forwards;opacity:0;
+}
+@media(max-width:700px){.contact-wrap{grid-template-columns:1fr;gap:28px;}}
+
+/* ── LEFT — INFO ── */
+.info-list{display:flex;flex-direction:column;gap:28px;}
+.info-item{display:flex;align-items:flex-start;gap:18px;}
+.info-icon-wrap{
+  width:54px;height:54px;border-radius:50%;flex-shrink:0;
+  display:grid;place-items:center;
+  background:rgba(99,102,241,.1);
+  border:2px solid rgba(99,102,241,.2);
+  font-size:1.4rem;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 4px 14px rgba(99,102,241,.1);
+}
+.info-item:hover .info-icon-wrap{
+  background:linear-gradient(135deg,var(--indigo),var(--violet));
+  transform:scale(1.1) rotate(8deg);
+  box-shadow:0 8px 24px rgba(99,102,241,.35);
+}
+.info-item:hover .info-icon-wrap .icon-emoji{filter:grayscale(0);}
+.icon-emoji{font-size:1.3rem;}
+.info-txt{}
+.info-label{
+  font-family:'Orbitron',sans-serif;font-size:.82rem;font-weight:700;
+  color:var(--indigo);margin-bottom:4px;letter-spacing:.5px;
+}
+.info-val{font-size:.9rem;font-weight:700;color:var(--text);line-height:1.5;}
+.info-val a{color:var(--text);text-decoration:none;transition:color .2s;}
+.info-val a:hover{color:var(--indigo);}
+
+/* ── RIGHT — FORM ── */
+.send-card{
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(24px);
+  border:1.5px solid rgba(255,255,255,.95);
+  border-radius:28px;
+  padding:36px 34px;
+  box-shadow:0 8px 40px rgba(99,102,241,.12),0 1px 0 rgba(255,255,255,.9) inset;
+  position:relative;overflow:hidden;
+}
+.send-card::before{
+  content:'';position:absolute;top:0;left:8%;right:8%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--indigo),var(--violet),transparent);
+  animation:topLine 3s ease-in-out infinite alternate;
+}
+@keyframes topLine{0%{opacity:.4;left:20%;right:20%;}100%{opacity:1;left:5%;right:5%;}}
+.send-title{
+  font-family:'Orbitron',sans-serif;font-size:1.2rem;font-weight:900;
+  color:var(--navy);margin-bottom:24px;
+}
+
+/* Form fields — underline style like image */
+.f-field{margin-bottom:22px;position:relative;}
+.f-inp{
+  width:100%;padding:10px 0;
+  border:none;border-bottom:2px solid rgba(99,102,241,.2);
+  background:transparent;
+  font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;
+  color:var(--text);outline:none;
+  transition:border-color .3s;
+}
+.f-inp:focus{border-bottom-color:var(--indigo);}
+.f-inp::placeholder{color:rgba(107,114,128,.5);}
+textarea.f-inp{resize:none;min-height:80px;}
+
+/* animated underline */
+.f-line{
+  position:absolute;bottom:0;left:50%;right:50%;height:2px;
+  background:linear-gradient(90deg,var(--indigo),var(--violet));
+  transition:left .3s,right .3s;
+}
+.f-field:focus-within .f-line{left:0;right:0;}
+
+/* Send button */
+.send-btn{
+  width:100%;padding:15px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--indigo),var(--violet));
+  color:#fff;font-family:'Orbitron',sans-serif;font-size:.82rem;
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  border-radius:8px;
+  box-shadow:0 6px 22px rgba(99,102,241,.4);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+  position:relative;overflow:hidden;margin-top:8px;
+}
+.send-btn::before{
+  content:'';position:absolute;top:-2px;left:-100%;width:60%;height:calc(100%+4px);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+  transform:skewX(-20deg);transition:left .5s;
+}
+.send-btn:hover::before{left:160%;}
+.send-btn:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 40px rgba(99,102,241,.55);}
+.send-btn:active{transform:scale(.97);}
+
+/* Success */
+.success{display:none;text-align:center;padding:24px 0;}
+.success span{font-size:3rem;display:block;animation:popIn .6s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes popIn{0%{transform:scale(0) rotate(-20deg);}100%{transform:scale(1) rotate(0);}}
+.success h3{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:900;color:var(--emerald);margin:10px 0 5px;}
+.success p{color:var(--muted);font-weight:700;font-size:.85rem;}
+
+/* ── FAQ ── */
+.faq-wrap{margin-top:40px;animation:fU .8s .4s ease-out forwards;opacity:0;}
+.faq{display:flex;flex-direction:column;gap:10px;}
+.faq-item{background:rgba(255,255,255,.65);border:1.5px solid rgba(99,102,241,.1);
+  border-radius:14px;overflow:hidden;cursor:pointer;transition:box-shadow .2s;}
+.faq-item:hover{box-shadow:0 6px 18px rgba(99,102,241,.1);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;
+  padding:14px 18px;font-weight:800;font-size:.88rem;color:var(--text);}
+.faq-q .arr{color:var(--indigo);transition:transform .3s;font-size:.8rem;}
+.faq-item.open .arr{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 18px;color:var(--muted);font-size:.84rem;font-weight:700;line-height:1.7;}
+.faq-item.open .faq-a{max-height:140px;padding:0 18px 14px;}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur-ring"></div>
+<div class="toast" id="toast"></div>
+<div class="bg"><div class="bg-mesh"></div><div class="bg-grid"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div id="sparks"></div></div>
+
+<nav>
+  <a class="logo" href="dashboard.html">
+    <svg class="logo-svg" width="40" height="40" viewBox="0 0 120 120" fill="none">
+      <path d="M60 8 A52 52 0 1 1 59.9 8" stroke="#1e3a5f" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="290 40" stroke-dashoffset="-5"/>
+      <path d="M18 78 Q38 55 60 60 L60 95 Q38 90 18 78Z" fill="#1e3a5f"/>
+      <path d="M102 78 Q82 55 60 60 L60 95 Q82 90 102 78Z" fill="#3ab54a"/>
+      <circle cx="60" cy="50" r="7" fill="#1e3a5f"/>
+      <circle cx="60" cy="50" r="13" stroke="#2b7abf" stroke-width="2.5" fill="none"/>
+      <line x1="60" y1="33" x2="60" y2="38" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="60" y1="62" x2="60" y2="67" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="43" y1="50" x2="48" y2="50" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="72" y1="50" x2="77" y2="50" stroke="#2b7abf" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div class="logo-text"><span class="logo-study">STUDY</span><span class="logo-focus"> FOCUS</span></div>
+  </a>
+  <a class="nav-back" href="dashboard.html">← Back</a>
+</nav>
+
+<!-- HERO -->
+<div class="ph">
+  <h1>Contact Us</h1>
+  <p>Have a question, bug to report, or just want to say hi? We're always happy to help. Reach out and we'll get back to you as soon as possible.</p>
+</div>
+
+<div class="page-card" style="max-width:900px;">
+
+  <!-- TWO COLUMN -->
+  <div class="contact-wrap">
+
+    <!-- LEFT: Info -->
+    <div class="info-list">
+      <div class="info-item">
+        <div class="info-icon-wrap"><span class="icon-emoji">📍</span></div>
+        <div class="info-txt">
+          <div class="info-label">Location</div>
+          <div class="info-val">Gujarat, India</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon-wrap"><span class="icon-emoji">📧</span></div>
+        <div class="info-txt">
+          <div class="info-label">Email</div>
+          <div class="info-val"><a href="mailto:vekariyavraj100@gmail.com">vekariyavraj100@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon-wrap"><span class="icon-emoji">👨‍💻</span></div>
+        <div class="info-txt">
+          <div class="info-label">Developer</div>
+          <div class="info-val">Vraj Vekariya</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon-wrap"><span class="icon-emoji">⏰</span></div>
+        <div class="info-txt">
+          <div class="info-label">Support Hours</div>
+          <div class="info-val">24 / 7 — Always Available</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="send-card">
+      <div class="send-title">Send Message</div>
+
+      <div id="cForm">
+        <div class="f-field">
+          <input class="f-inp" id="cName" placeholder="Full Name" type="text"/>
+          <div class="f-line"></div>
+        </div>
+        <div class="f-field">
+          <input class="f-inp" id="cEmail" placeholder="Email" type="email"/>
+          <div class="f-line"></div>
+        </div>
+        <div class="f-field">
+          <textarea class="f-inp" id="cMsg" placeholder="Type your Message..."></textarea>
+          <div class="f-line"></div>
+        </div>
+        <button class="send-btn" onclick="sendMsg()">Send →</button>
+      </div>
+
+      <div class="success" id="cSuccess">
+        <span>🎉</span>
+        <h3>Message Sent!</h3>
+        <p>We'll reply to vekariyavraj100@gmail.com within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-wrap">
+    <div class="sec-title" style="font-size:1.1rem;margin-bottom:14px;">❓ <span class="title-text">Common Questions</span></div>
+    <div class="faq">
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">My progress was reset — what happened? <span class="arr">▼</span></div>
+        <div class="faq-a">Study Focus saves all data in your browser's localStorage. If you cleared browser data or used a different browser/device, your data will be gone. Always use the same browser.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">AI Assistant is not working <span class="arr">▼</span></div>
+        <div class="faq-a">You need a valid OpenAI API key. Open the AI page and enter your key. If you don't have one, create it at platform.openai.com</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">How do I earn XP and level up? <span class="arr">▼</span></div>
+        <div class="faq-a">Visit daily (+50 XP), complete Pomodoro sessions (+20 XP), complete goals (+15 XP). Each level needs 1000 XP.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">Can I use Study Focus on mobile? <span class="arr">▼</span></div>
+        <div class="faq-a">Yes! Study Focus is fully responsive and works great on any mobile browser.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="_shared.js"></script>
+<script>
+function sendMsg(){
+  const name=document.getElementById('cName').value.trim();
+  const email=document.getElementById('cEmail').value.trim();
+  const msg=document.getElementById('cMsg').value.trim();
+  if(!name||!email||!msg){
+    const t=document.getElementById('toast');
+    t.textContent='⚠️ Please fill all fields';
+    t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);
+    return;
+  }
+  document.getElementById('cForm').style.display='none';
+  document.getElementById('cSuccess').style.display='block';
+  if(window.burst) burst(window.innerWidth/2,window.innerHeight/2,22);
+}
+</script>
+</body>
+</html>
